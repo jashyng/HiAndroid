@@ -81,7 +81,7 @@ HiAndroid 按成熟度划分为三个演进阶段，当前处于**制作期**（
 
 ### 开发期跟进（同级源码 Composite Build + 40 位 SHA 锁）
 
-开发期消费项目应将 HiAndroid 检出在消费仓库同级目录 `../HiAndroid`，通过根 `settings.gradle.kts` 的 `includeBuild("../HiAndroid")` 将声明的 `com.jashanyng:*` 坐标替换为本地源码工程，并在消费仓库提交包含**40 位完整 Git commit SHA** 的版本锁文件（完整门禁见 [`docs/engineering/sibling-source-dependency.md`](engineering/sibling-source-dependency.md)）。
+开发期消费项目应将 HiAndroid 检出在消费仓库同级目录 `../HiAndroid`，通过根 `settings.gradle.kts` 的 `includeBuild("../HiAndroid")` 将声明的 `com.jashyng:*` 坐标替换为本地源码工程，并在消费仓库提交包含**40 位完整 Git commit SHA** 的版本锁文件（完整门禁见 [`docs/engineering/sibling-source-dependency.md`](engineering/sibling-source-dependency.md)）。
 
 跟进上游更新步骤：
 
@@ -95,8 +95,8 @@ HiAndroid 按成熟度划分为三个演进阶段，当前处于**制作期**（
 当消费项目进入对外发布、提审或上架阶段时，必须退出同级源码依赖并切换为已发布的固定 Maven 版本：
 
 1. 在消费项目根 `settings.gradle.kts` 中移除 `includeBuild("../HiAndroid")` 及其 `dependencySubstitution` 覆盖配置；
-2. 在消费项目依赖管理（如 `gradle/libs.versions.toml`）中移除同级源码版本锁，改在 `repositories` 中启用正式 Maven 仓库（如 `mavenCentral()` 与 `google()`），并将所有 `com.jashanyng:*` 依赖锁定为精确的裸 `x.y.z` 版本（首次正式发布为 `1.0.0`，严禁使用动态版本或 `-SNAPSHOT`）；
-3. 多模块消费项目应按各模块编译边界声明最小所需子坐标（例如仅需纯 Kotlin 契约时引用 `com.jashanyng:base:1.0.0`，而非整体引入 `com.jashanyng:hiandroid:1.0.0`）；
+2. 在消费项目依赖管理（如 `gradle/libs.versions.toml`）中移除同级源码版本锁，改在 `repositories` 中启用正式 Maven 仓库（如 `mavenCentral()` 与 `google()`），并将所有 `com.jashyng:*` 依赖锁定为精确的裸 `x.y.z` 版本（首次正式发布为 `1.0.0`，严禁使用动态版本或 `-SNAPSHOT`）；
+3. 多模块消费项目应按各模块编译边界声明最小所需子坐标（例如仅需纯 Kotlin 契约时引用 `com.jashyng:base:1.0.0`，而非整体引入 `com.jashyng:hiandroid:1.0.0`）；
 4. 运行消费项目的发布构建与校验门禁，确保在仍存在同级源码依赖时发布入口会直接以非零退出码阻断。
 
 ### 跨版本破坏性变更记录区

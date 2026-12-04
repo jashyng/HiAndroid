@@ -31,7 +31,7 @@ def write_fixture_repo(
     docs_dir = root / "docs"
     docs_dir.mkdir(parents=True, exist_ok=True)
     (root / "build.gradle.kts").write_text(
-        f'val hiAndroidGroupId = "com.jashanyng"\n'
+        f'val hiAndroidGroupId = "com.jashyng"\n'
         f'val hiAndroidVersion = "{gradle_version}"\n',
         encoding="utf-8",
     )

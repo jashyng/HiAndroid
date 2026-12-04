@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.jashanyng.store.keystore"
+    namespace = "com.jashyng.store.keystore"
     compileSdk = 37
 
     defaultConfig {

@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.jashanyng.store.datastore"
+    namespace = "com.jashyng.store.datastore"
     compileSdk = 37
 
     defaultConfig {

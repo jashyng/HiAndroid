@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.jashanyng.suite.socialsharing.umeng"
+    namespace = "com.jashyng.suite.socialsharing.umeng"
     compileSdk = 37
 
     defaultConfig {

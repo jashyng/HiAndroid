@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.jashanyng.suite.media3"
+    namespace = "com.jashyng.suite.media3"
     compileSdk = 37
     defaultConfig {
         minSdk = 30

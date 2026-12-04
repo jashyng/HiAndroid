@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.jashanyng.nav.compose"
+    namespace = "com.jashyng.nav.compose"
     compileSdk = 37
 
     defaultConfig {

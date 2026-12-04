@@ -19,7 +19,7 @@ HiAndroid（专名“HiAndroid 效率库”，规则与文档叙述使用该专�
 - **变更日志同步**：修改公开 API、模块结构、公开坐标、构建产物或对外行为契约时，**必须**同步更新根目录 [`CHANGELOG.md`](CHANGELOG.md) 的 `## [Unreleased]` 节。
 - **兼容性文档同步**：修改 JDK、Gradle、Kotlin、AGP、Android SDK、`minSdk`、JVM target、核心依赖基线、消费接入方式或引入破坏性变更时，**必须**同步更新 [`docs/compatibility.md`](docs/compatibility.md) 与根 [`README.md`](README.md)。
 - **版本更新门禁**：版本号调整统一执行 `python3 scripts/bump_version.py <x.y.z>`（自动同步更新 `build.gradle.kts`、`scripts/verify_maven_local.py`，并将根 `CHANGELOG.md` 的 `## [Unreleased]` 自动归档至 `## [<x.y.z>] - YYYY-MM-DD`）；智能体仅允许递增 `z`，切换演进阶段或修改 `x`/`y`（以及打正式标签或发布 Maven Central）须获维护者明确同意并显式传入 `--allow-xy-bump`。
-- **完整规则指针**：调整家族或子模块结构、跨项目沉淀通用能力、评估维护期新增功能或切换版本批次前，先读取 [`../tech-specs/common/adoption.md#4-效率库准入规则与两阶段门禁`](../tech-specs/common/adoption.md#4-效率库准入规则与两阶段门禁)（本机无同级目录时回退读取 GitHub `jashanyng/tech-specs` 同路径；与消费项目两阶段依赖门禁正交）。
+- **完整规则指针**：调整家族或子模块结构、跨项目沉淀通用能力、评估维护期新增功能或切换版本批次前，先读取 [`../tech-specs/common/adoption.md#4-效率库准入规则与两阶段门禁`](../tech-specs/common/adoption.md#4-效率库准入规则与两阶段门禁)（本机无同级目录时回退读取 GitHub `jashyng/tech-specs` 同路径；与消费项目两阶段依赖门禁正交）。
 
 ## 发布与验证
 
@@ -39,7 +39,7 @@ HiAndroid（专名“HiAndroid 效率库”，规则与文档叙述使用该专�
 
 ### Issue tracker
 
-本仓库的工作项和规格说明记录在 `jashanyng/HiAndroid` 的 GitHub Issues 中。详见 `docs/agents/issue-tracker.md`。
+本仓库的工作项和规格说明记录在 `jashyng/HiAndroid` 的 GitHub Issues 中。详见 `docs/agents/issue-tracker.md`。
 
 ### Triage labels
 

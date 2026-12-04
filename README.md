@@ -10,28 +10,28 @@ HiAndroid 效率库是与具体业务无关、可独立发布的 Kotlin/Android 
 
 | Gradle 模块 | Maven 坐标 | 产物类型 | 核心职责 |
 | --- | --- | --- | --- |
-| `:base` | `com.jashanyng:base:0.0.1` | JAR | 纯 Kotlin 模型与日志、统计、社会化分享核心契约 |
-| `:core` | `com.jashanyng:core:0.0.1` | AAR | 轻量级 Android 平台工具（无 Compose 依赖） |
-| `:nav` | `com.jashanyng:nav:0.0.1` | JAR | URL 与 URI 导航路由契约与分类模型 |
-| `:nav:compose` | `com.jashanyng:nav-compose:0.0.1` | AAR | Jetpack Navigation Compose 适配器 |
-| `:nav:umeng-ulink` | `com.jashanyng:nav-umeng-ulink:0.0.1` | AAR | 可选友盟 U-Link 唤醒与延迟路由适配器 |
-| `:net` | `com.jashanyng:net:0.0.1` | JAR | 网络契约与模型（含 `SseLineParser` 流式行解析） |
-| `:net:retrofit` | `com.jashanyng:net-retrofit:0.0.1` | JAR | Retrofit、OkHttp 与 Moshi 适配器 |
-| `:store` | `com.jashanyng:store:0.0.1` | JAR | 持久化契约与可复用缓存组合 |
-| `:store:datastore` | `com.jashanyng:store-datastore:0.0.1` | AAR | AndroidX DataStore 偏好适配器 |
-| `:store:keystore` | `com.jashanyng:store-keystore:0.0.1` | AAR | Android Keystore 加密安全字符串适配器 |
-| `:suite` | `com.jashanyng:suite:0.0.1` | AAR | 通用 Jetpack Compose 视图组件 |
-| `:suite:coil` | `com.jashanyng:suite-coil:0.0.1` | AAR | 可选图片查看器与 Coil 缓存适配器 |
-| `:suite:media3` | `com.jashanyng:suite-media3:0.0.1` | AAR | 可选 Media3 媒体播放页 |
-| `:suite:log-timber` | `com.jashanyng:suite-log-timber:0.0.1` | AAR | 可选 Timber 日志适配器：`TimberAppLogger` 转发完整 `LogEntry`，`LogEntryTree` 无损接收（含 attributes、tag、throwable）并将直接 Timber 调用合成为条目；是否接收敏感数据由宿主通过 `supportsSensitiveData` 显式声明 |
-| `:suite:aliyun-emas-core` | `com.jashanyng:suite-aliyun-emas-core:0.0.1` | AAR | 可选阿里云 EMAS 移动监控适配器 |
-| `:suite:umeng-core` | `com.jashanyng:suite-umeng-core:0.0.1` | AAR | 可选友盟隐私授权生命周期运行时 |
-| `:suite:analytics-umeng` | `com.jashanyng:suite-analytics-umeng:0.0.1` | AAR | 可选友盟统计适配器 |
-| `:suite:performance-umeng` | `com.jashanyng:suite-performance-umeng:0.0.1` | AAR | 可选友盟 U-APM 性能监控适配器 |
-| `:suite:socialsharing-umeng` | `com.jashanyng:suite-socialsharing-umeng:0.0.1` | AAR | 可选友盟社会化分享适配器 |
-| `:hiandroid` | `com.jashanyng:hiandroid:0.0.1` | AAR | 通用模块与默认适配器的可选便捷聚合入口 |
-| `:github:model:core` | `com.jashanyng:github-model-core:0.0.1` | JAR | 独立于 `:base` 的共享 GitHub 数据模型 |
-| `:github:trending` | `com.jashanyng:github-trending:0.0.1` | JAR | 独立于 `:base` 的 GitHub Trending 接口与 HTML 解析库 |
+| `:base` | `com.jashyng:base:0.0.1` | JAR | 纯 Kotlin 模型与日志、统计、社会化分享核心契约 |
+| `:core` | `com.jashyng:core:0.0.1` | AAR | 轻量级 Android 平台工具（无 Compose 依赖） |
+| `:nav` | `com.jashyng:nav:0.0.1` | JAR | URL 与 URI 导航路由契约与分类模型 |
+| `:nav:compose` | `com.jashyng:nav-compose:0.0.1` | AAR | Jetpack Navigation Compose 适配器 |
+| `:nav:umeng-ulink` | `com.jashyng:nav-umeng-ulink:0.0.1` | AAR | 可选友盟 U-Link 唤醒与延迟路由适配器 |
+| `:net` | `com.jashyng:net:0.0.1` | JAR | 网络契约与模型（含 `SseLineParser` 流式行解析） |
+| `:net:retrofit` | `com.jashyng:net-retrofit:0.0.1` | JAR | Retrofit、OkHttp 与 Moshi 适配器 |
+| `:store` | `com.jashyng:store:0.0.1` | JAR | 持久化契约与可复用缓存组合 |
+| `:store:datastore` | `com.jashyng:store-datastore:0.0.1` | AAR | AndroidX DataStore 偏好适配器 |
+| `:store:keystore` | `com.jashyng:store-keystore:0.0.1` | AAR | Android Keystore 加密安全字符串适配器 |
+| `:suite` | `com.jashyng:suite:0.0.1` | AAR | 通用 Jetpack Compose 视图组件 |
+| `:suite:coil` | `com.jashyng:suite-coil:0.0.1` | AAR | 可选图片查看器与 Coil 缓存适配器 |
+| `:suite:media3` | `com.jashyng:suite-media3:0.0.1` | AAR | 可选 Media3 媒体播放页 |
+| `:suite:log-timber` | `com.jashyng:suite-log-timber:0.0.1` | AAR | 可选 Timber 日志适配器：`TimberAppLogger` 转发完整 `LogEntry`，`LogEntryTree` 无损接收（含 attributes、tag、throwable）并将直接 Timber 调用合成为条目；是否接收敏感数据由宿主通过 `supportsSensitiveData` 显式声明 |
+| `:suite:aliyun-emas-core` | `com.jashyng:suite-aliyun-emas-core:0.0.1` | AAR | 可选阿里云 EMAS 移动监控适配器 |
+| `:suite:umeng-core` | `com.jashyng:suite-umeng-core:0.0.1` | AAR | 可选友盟隐私授权生命周期运行时 |
+| `:suite:analytics-umeng` | `com.jashyng:suite-analytics-umeng:0.0.1` | AAR | 可选友盟统计适配器 |
+| `:suite:performance-umeng` | `com.jashyng:suite-performance-umeng:0.0.1` | AAR | 可选友盟 U-APM 性能监控适配器 |
+| `:suite:socialsharing-umeng` | `com.jashyng:suite-socialsharing-umeng:0.0.1` | AAR | 可选友盟社会化分享适配器 |
+| `:hiandroid` | `com.jashyng:hiandroid:0.0.1` | AAR | 通用模块与默认适配器的可选便捷聚合入口 |
+| `:github:model:core` | `com.jashyng:github-model-core:0.0.1` | JAR | 独立于 `:base` 的共享 GitHub 数据模型 |
+| `:github:trending` | `com.jashyng:github-trending:0.0.1` | JAR | 独立于 `:base` 的 GitHub Trending 接口与 HTML 解析库 |
 
 ### 模块分层与关键契约
 
@@ -44,7 +44,7 @@ HiAndroid 效率库是与具体业务无关、可独立发布的 Kotlin/Android 
 
 ### 共享 Android UI 字符串资源
 
-`:suite` 通过 `com.jashanyng.suite.R.string` 公开 `suite_action_retry`（`Retry` / `重试`）与 `suite_navigate_back_content_description`（`Navigate back` / `返回`），并在 `suite/src/main/res/values/public.xml` 登记；其余组件字符串保持内部可见。内置网页组件的后退操作保留自身专属描述以区分浏览器历史导航。修改公共资源时须同步维护默认（英文）与中文翻译。
+`:suite` 通过 `com.jashyng.suite.R.string` 公开 `suite_action_retry`（`Retry` / `重试`）与 `suite_navigate_back_content_description`（`Navigate back` / `返回`），并在 `suite/src/main/res/values/public.xml` 登记；其余组件字符串保持内部可见。内置网页组件的后退操作保留自身专属描述以区分浏览器历史导航。修改公共资源时须同步维护默认（英文）与中文翻译。
 
 ### 通用 Compose 操作菜单（`SuiteActionMenu`）
 
@@ -65,7 +65,7 @@ HiAndroid 效率库是与具体业务无关、可独立发布的 Kotlin/Android 
 python3 -m unittest discover -s scripts -p 'test_*.py'
 python3 scripts/verify_maven_local.py --version-sync-only
 
-# 发布白名单内全部 22 个模块至本地 Maven（~/.m2/repository/com/jashanyng/）
+# 发布白名单内全部 22 个模块至本地 Maven（~/.m2/repository/com/jashyng/）
 ./gradlew publishToMavenLocal
 
 # 校验版本门禁、文档完整性及 Maven Local 构件文件、坐标与内部传递依赖
@@ -78,28 +78,28 @@ python3 scripts/verify_maven_local.py
 
 ### 开发期（同级源码依赖）
 
-开发期消费项目将本仓库作为独立 Git 仓库检出在消费项目同级目录 `../HiAndroid`，通过根 `settings.gradle.kts` 的 Gradle Composite Build 将声明的 `com.jashanyng:*` 坐标替换为本地源码工程，同时提交包含 **40 位完整 commit SHA** 的版本锁文件并接入自动化阻断门禁（详见 [`docs/engineering/sibling-source-dependency.md`](docs/engineering/sibling-source-dependency.md)）。
+开发期消费项目将本仓库作为独立 Git 仓库检出在消费项目同级目录 `../HiAndroid`，通过根 `settings.gradle.kts` 的 Gradle Composite Build 将声明的 `com.jashyng:*` 坐标替换为本地源码工程，同时提交包含 **40 位完整 commit SHA** 的版本锁文件并接入自动化阻断门禁（详见 [`docs/engineering/sibling-source-dependency.md`](docs/engineering/sibling-source-dependency.md)）。
 
 ```kotlin
 // settings.gradle.kts 示例（仅展示坐标替换，完整锁校验门禁见消费端接入规范）
 includeBuild("../HiAndroid") {
     dependencySubstitution {
-        substitute(module("com.jashanyng:base")).using(project(":base"))
-        substitute(module("com.jashanyng:core")).using(project(":core"))
-        substitute(module("com.jashanyng:nav")).using(project(":nav"))
-        substitute(module("com.jashanyng:nav-compose")).using(project(":nav:compose"))
-        substitute(module("com.jashanyng:net")).using(project(":net"))
-        substitute(module("com.jashanyng:net-retrofit")).using(project(":net:retrofit"))
-        substitute(module("com.jashanyng:store")).using(project(":store"))
-        substitute(module("com.jashanyng:store-datastore")).using(project(":store:datastore"))
-        substitute(module("com.jashanyng:store-keystore")).using(project(":store:keystore"))
-        substitute(module("com.jashanyng:suite")).using(project(":suite"))
-        substitute(module("com.jashanyng:suite-coil")).using(project(":suite:coil"))
-        substitute(module("com.jashanyng:suite-media3")).using(project(":suite:media3"))
-        substitute(module("com.jashanyng:suite-log-timber")).using(project(":suite:log-timber"))
-        substitute(module("com.jashanyng:hiandroid")).using(project(":hiandroid"))
-        substitute(module("com.jashanyng:github-model-core")).using(project(":github:model:core"))
-        substitute(module("com.jashanyng:github-trending")).using(project(":github:trending"))
+        substitute(module("com.jashyng:base")).using(project(":base"))
+        substitute(module("com.jashyng:core")).using(project(":core"))
+        substitute(module("com.jashyng:nav")).using(project(":nav"))
+        substitute(module("com.jashyng:nav-compose")).using(project(":nav:compose"))
+        substitute(module("com.jashyng:net")).using(project(":net"))
+        substitute(module("com.jashyng:net-retrofit")).using(project(":net:retrofit"))
+        substitute(module("com.jashyng:store")).using(project(":store"))
+        substitute(module("com.jashyng:store-datastore")).using(project(":store:datastore"))
+        substitute(module("com.jashyng:store-keystore")).using(project(":store:keystore"))
+        substitute(module("com.jashyng:suite")).using(project(":suite"))
+        substitute(module("com.jashyng:suite-coil")).using(project(":suite:coil"))
+        substitute(module("com.jashyng:suite-media3")).using(project(":suite:media3"))
+        substitute(module("com.jashyng:suite-log-timber")).using(project(":suite:log-timber"))
+        substitute(module("com.jashyng:hiandroid")).using(project(":hiandroid"))
+        substitute(module("com.jashyng:github-model-core")).using(project(":github:model:core"))
+        substitute(module("com.jashyng:github-trending")).using(project(":github:trending"))
     }
 }
 ```
@@ -108,7 +108,7 @@ includeBuild("../HiAndroid") {
 
 ```kotlin
 dependencies {
-    implementation("com.jashanyng:suite:0.0.1")
+    implementation("com.jashyng:suite:0.0.1")
 }
 ```
 
@@ -124,8 +124,8 @@ repositories {
 }
 
 dependencies {
-    implementation("com.jashanyng:hiandroid:0.0.1")
-    implementation("com.jashanyng:github-trending:0.0.1")
+    implementation("com.jashyng:hiandroid:0.0.1")
+    implementation("com.jashyng:github-trending:0.0.1")
 }
 ```
 
@@ -137,8 +137,8 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("com.jashanyng:suite:1.0.0")
-    implementation("com.jashanyng:github-trending:1.0.0")
+    implementation("com.jashyng:suite:1.0.0")
+    implementation("com.jashyng:github-trending:1.0.0")
 }
 ```
 
@@ -149,7 +149,7 @@ dependencies {
 
 ## 可选友盟微信分享模块
 
-`:suite:socialsharing-umeng-wechat` 目前不进入公开发布白名单，供宿主通过复合构建以 `com.jashanyng:suite-socialsharing-umeng-wechat` 消费。它引入 U-Share 7.3.7 微信处理模块与微信 OpenSDK 6.8.24，避免对仅需短信/邮件分享的宿主产生传递依赖。宿主需提供公开 AppID、受限的 `FileProvider` authority，以及位于 `<applicationId>.wxapi.WXEntryActivity` 且继承 `UmengSocialSharingWeChatCallbackActivity` 的回调 Activity，并确保回调就绪检查遵循隐私授权状态。分享场景下 AppSecret 置空，授权与密钥交换应在服务端完成。`SocialSharingContent.image` 仅接受可移植的 HTTPS URL 或本地文件路径，图片选择、资源加载与缩略图策略归属宿主应用。
+`:suite:socialsharing-umeng-wechat` 目前不进入公开发布白名单，供宿主通过复合构建以 `com.jashyng:suite-socialsharing-umeng-wechat` 消费。它引入 U-Share 7.3.7 微信处理模块与微信 OpenSDK 6.8.24，避免对仅需短信/邮件分享的宿主产生传递依赖。宿主需提供公开 AppID、受限的 `FileProvider` authority，以及位于 `<applicationId>.wxapi.WXEntryActivity` 且继承 `UmengSocialSharingWeChatCallbackActivity` 的回调 Activity，并确保回调就绪检查遵循隐私授权状态。分享场景下 AppSecret 置空，授权与密钥交换应在服务端完成。`SocialSharingContent.image` 仅接受可移植的 HTTPS URL 或本地文件路径，图片选择、资源加载与缩略图策略归属宿主应用。
 
 ## 文档与许可证
 

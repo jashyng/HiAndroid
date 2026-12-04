@@ -1,15 +1,15 @@
 # 问题追踪器：GitHub
 
-本仓库（`jashanyng/HiAndroid`）的 Issue 与规格说明均作为 GitHub Issues 托管。所有操作请使用 `gh` CLI。
+本仓库（`jashyng/HiAndroid`）的 Issue 与规格说明均作为 GitHub Issues 托管。所有操作请使用 `gh` CLI。
 
 ## 操作规范
 
 - **创建 Issue**：`gh issue create --title "..." --body "..."`。多行正文请使用 heredoc。
 - **读取 Issue**：`gh issue view <number> --json number,title,body,labels,comments`。
 - **列出 Issue**：`gh issue list --state open --json number,title,body,labels,comments --jq '[.[] | {number, title, body, labels: [.labels[].name], comments: [.comments[].body]}]'`，并按需搭配 `--label` 与 `--state` 过滤条件。
-- **将 Issue 设为父 Issue 的子 Issue**：使用 `gh issue create --parent <parent> ...`，或事后执行 `gh issue edit <parent> --add-sub-issue <child>`（需 `gh` 2.94+）。旧版 `gh` 使用：`gh api --method POST repos/jashanyng/HiAndroid/issues/<parent>/sub_issues -F sub_issue_id=<child-db-id>`（这里的数据库 ID 获取方式见下方**阻塞关系**）。若未启用 sub-issues，则在子 Issue 正文顶部添加 `Part of #<parent>`。
-- **阻塞关系（Blocking）**：优先使用 GitHub 原生的 **issue dependencies**（在界面中可见的标准依赖关系）。通过 `gh issue create --blocked-by <n>,<n> ...` 或 `gh issue edit <child> --add-blocked-by <blocker>`（需 `gh` 2.94+）添加依赖边。旧版 `gh` 使用：`gh api --method POST repos/jashanyng/HiAndroid/issues/<child>/dependencies/blocked_by -F issue_id=<blocker-db-id>`，其中 `<blocker-db-id>` 为阻塞方的数字**数据库 ID**（通过 `gh api repos/jashanyng/HiAndroid/issues/<n> --jq .id` 获取，_而非_ `#number` 或 `node_id`）。若原生依赖不可用，则退化为在子 Issue 正文顶部写一行 `Blocked by: #<n>, #<n>`。当所有阻塞方均已关闭时，该任务即解除阻塞。
-- **统计未关闭的阻塞项数量**：`gh api repos/jashanyng/HiAndroid/issues/<n> --jq .issue_dependencies_summary.blocked_by`（仅统计 open 状态的阻塞项；为 0 表示可开始）。注意 `gh issue view <n> --json blockedBy` 也会包含已关闭的阻塞项，需过滤：`--jq '[.blockedBy.nodes[] | select(.state == "OPEN")] | length'`。
+- **将 Issue 设为父 Issue 的子 Issue**：使用 `gh issue create --parent <parent> ...`，或事后执行 `gh issue edit <parent> --add-sub-issue <child>`（需 `gh` 2.94+）。旧版 `gh` 使用：`gh api --method POST repos/jashyng/HiAndroid/issues/<parent>/sub_issues -F sub_issue_id=<child-db-id>`（这里的数据库 ID 获取方式见下方**阻塞关系**）。若未启用 sub-issues，则在子 Issue 正文顶部添加 `Part of #<parent>`。
+- **阻塞关系（Blocking）**：优先使用 GitHub 原生的 **issue dependencies**（在界面中可见的标准依赖关系）。通过 `gh issue create --blocked-by <n>,<n> ...` 或 `gh issue edit <child> --add-blocked-by <blocker>`（需 `gh` 2.94+）添加依赖边。旧版 `gh` 使用：`gh api --method POST repos/jashyng/HiAndroid/issues/<child>/dependencies/blocked_by -F issue_id=<blocker-db-id>`，其中 `<blocker-db-id>` 为阻塞方的数字**数据库 ID**（通过 `gh api repos/jashyng/HiAndroid/issues/<n> --jq .id` 获取，_而非_ `#number` 或 `node_id`）。若原生依赖不可用，则退化为在子 Issue 正文顶部写一行 `Blocked by: #<n>, #<n>`。当所有阻塞方均已关闭时，该任务即解除阻塞。
+- **统计未关闭的阻塞项数量**：`gh api repos/jashyng/HiAndroid/issues/<n> --jq .issue_dependencies_summary.blocked_by`（仅统计 open 状态的阻塞项；为 0 表示可开始）。注意 `gh issue view <n> --json blockedBy` 也会包含已关闭的阻塞项，需过滤：`--jq '[.blockedBy.nodes[] | select(.state == "OPEN")] | length'`。
 - **评论 Issue**：`gh issue comment <number> --body "..."`
 - **添加 / 移除标签**：`gh issue edit <number> --add-label "..."` / `--remove-label "..."`
 - **关闭 Issue**：先用 `gh issue comment <number> --body "..."` 发表关闭说明，再执行 `gh issue close <number>`。注意若 Issue 已关闭，`gh issue close --comment` 会丢弃评论但仍返回退出码 0。
@@ -25,7 +25,7 @@
 当设置为 `yes` 时，PR 将与 Issue 走相同的标签与状态流转，使用对应的 `gh pr` 命令：
 
 - **读取 PR**：先执行 `gh pr view <number>`，再执行 `gh pr view <number> --comments`（非 TTY 环境下 `--comments` 仅打印评论而不含正文），需要查看变更时执行 `gh pr diff <number>`。
-- **列出待分流的外部 PR**：`gh api --paginate 'repos/jashanyng/HiAndroid/pulls?state=open' --jq '.[] | select(.author_association | IN("OWNER","MEMBER","COLLABORATOR") | not) | {number, title, author: .user.login, author_association, labels: [.labels[].name]}'`。
+- **列出待分流的外部 PR**：`gh api --paginate 'repos/jashyng/HiAndroid/pulls?state=open' --jq '.[] | select(.author_association | IN("OWNER","MEMBER","COLLABORATOR") | not) | {number, title, author: .user.login, author_association, labels: [.labels[].name]}'`。
 - **评论 / 打标签 / 关闭**：`gh pr comment`、`gh pr edit --add-label` / `--remove-label`、`gh pr close`。
 
 GitHub 的 Issue 和 PR 共用同一套编号空间，因此单独的 `#42` 可能是其中任意一种：可先用 `gh pr view 42` 解析，失败后再回退到 `gh issue view 42`。

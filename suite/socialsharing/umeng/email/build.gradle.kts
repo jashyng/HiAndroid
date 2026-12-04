@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.jashanyng.suite.socialsharing.umeng.email"
+    namespace = "com.jashyng.suite.socialsharing.umeng.email"
     compileSdk = 37
 
     defaultConfig {

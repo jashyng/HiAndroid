@@ -7,9 +7,9 @@ import re
 import sys
 from xml.etree import ElementTree
 
-GROUP_ID = "com.jashanyng"
+GROUP_ID = "com.jashyng"
 VERSION = "0.0.1"
-REPOSITORY = Path.home() / ".m2/repository/com/jashanyng"
+REPOSITORY = Path.home() / ".m2/repository/com/jashyng"
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 BARE_VERSION_PATTERN = re.compile(r"\A[0-9]+\.[0-9]+\.[0-9]+\Z")

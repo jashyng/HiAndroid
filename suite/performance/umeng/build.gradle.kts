@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.jashanyng.suite.performance.umeng"
+    namespace = "com.jashyng.suite.performance.umeng"
     compileSdk = 37
 
     defaultConfig {

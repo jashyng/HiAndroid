@@ -4,11 +4,15 @@
 
 ## [Unreleased]
 
+### 变更
+
+- 将全仓公开 Maven Group ID、源码与测试包名及 Android 模块 `namespace` 统一迁移为 `com.jashyng`，同步更新仓库地址（`jashyng/HiAndroid`）、POM 开发者标识（`jashyng`）、署名（`Jashon Yang`）、邮箱（`jashyng@gmail.com`）与文档及校验脚本引用（制作期版本维持 `0.0.1`）。
+
 ## [0.0.1]
 
 ### 新增
 
-- 建立 HiAndroid 制作期 `0.0.1` 统一基线与 Maven 发布白名单，覆盖 22 个公开模块（`com.jashanyng:*:0.0.1`）：
+- 建立 HiAndroid 制作期 `0.0.1` 统一基线与 Maven 发布白名单，覆盖 22 个公开模块（`com.jashyng:*:0.0.1`）：
   - 基础与平台核心：`:base`（纯 Kotlin 模型及日志、统计、社会化分享契约，无 Android/UI 依赖）、`:core`（轻量 Android 平台工具，无 Compose 依赖）。
   - 导航（Navigation）：`:nav`（URL/URI 导航路由契约与分类模型）、`:nav:compose`（Jetpack Navigation Compose 适配器）、`:nav:umeng-ulink`（可选友盟 U-Link 唤醒与延迟路由适配器）。
   - 网络（Network）：`:net`（网络契约与模型，含 `SseLineParser` 流式行解析器）、`:net:retrofit`（Retrofit、OkHttp 与 Moshi 适配器）。

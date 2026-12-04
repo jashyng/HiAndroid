@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.jashanyng.suite.aliyun.emas.core"
+    namespace = "com.jashyng.suite.aliyun.emas.core"
     compileSdk = 37
 
     defaultConfig {

@@ -70,7 +70,7 @@ subprojects {
         .trim(':')
         .replace(Regex("[^A-Za-z0-9_]"), "_")
         .ifBlank { "root" }
-    val moduleMetadataPackageName = "com.jashanyng.buildmetadata.module_$moduleIdentifier"
+    val moduleMetadataPackageName = "com.jashyng.buildmetadata.module_$moduleIdentifier"
     val generatedModuleMetadataDirectory = layout.buildDirectory.dir(
         "generated/source/module-metadata/kotlin",
     )
@@ -121,10 +121,10 @@ data class MavenModuleMetadata(
     val description: String,
 )
 
-val hiAndroidGroupId = "com.jashanyng"
+val hiAndroidGroupId = "com.jashyng"
 val hiAndroidVersion = "0.0.1"
 val hiAndroidRepositoryUrl =
-    "https://github.com/jashanyng/HiAndroid"
+    "https://github.com/jashyng/HiAndroid"
 
 /**
  * Maven 发布模块白名单。
@@ -271,7 +271,7 @@ subprojects {
         hiAndroidPublicationModules[path] ?: return@subprojects
 
     // 嵌套 model/core 与根 core 的叶子名称相同，需要使用唯一的本地组件 group。
-    // Maven 发布仍由 coordinates() 固定为 com.jashanyng:github-model-core。
+    // Maven 发布仍由 coordinates() 固定为 com.jashyng:github-model-core。
     val compositeProjectGroup =
         if (path == ":github:model:core") {
             "$hiAndroidGroupId.github.model"
@@ -495,21 +495,21 @@ subprojects {
 
             developers {
                 developer {
-                    id.set("jashanyng")
-                    name.set("Jashan Yang")
-                    email.set("jashanyng@gmail.com")
-                    url.set("https://github.com/jashanyng")
+                    id.set("jashyng")
+                    name.set("Jashon Yang")
+                    email.set("jashyng@gmail.com")
+                    url.set("https://github.com/jashyng")
                 }
             }
 
             scm {
                 url.set(hiAndroidRepositoryUrl)
                 connection.set(
-                    "scm:git:git://github.com/jashanyng/" +
+                    "scm:git:git://github.com/jashyng/" +
                         "HiAndroid.git",
                 )
                 developerConnection.set(
-                    "scm:git:ssh://git@github.com/jashanyng/" +
+                    "scm:git:ssh://git@github.com/jashyng/" +
                         "HiAndroid.git",
                 )
             }

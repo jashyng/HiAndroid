@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.jashanyng.suite.coil"
+    namespace = "com.jashyng.suite.coil"
     compileSdk = 37
     defaultConfig {
         minSdk = 30

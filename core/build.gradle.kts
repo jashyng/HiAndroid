@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.jashanyng.core"
+    namespace = "com.jashyng.core"
     compileSdk = 37
 
     defaultConfig {

@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.jashanyng.nav.umeng.ulink"
+    namespace = "com.jashyng.nav.umeng.ulink"
     compileSdk = 37
 
     defaultConfig {
